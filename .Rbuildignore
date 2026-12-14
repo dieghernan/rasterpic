@@ -61,6 +61,8 @@
 ^dev$
 ^dev/
 ^AGENTS\.md$
+^[.]agents($|/)
+^skills-lock[.]json$
 ^\.quarto/
 ^vignettes/\.quarto/
 ^vignettes/articles/\.quarto/
