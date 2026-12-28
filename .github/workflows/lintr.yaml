@@ -23,7 +23,7 @@ on:
     - master
   schedule:
   - cron: "56 11 * * 5"
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [update-docs]
     types: completed
     branches: [main, master]
