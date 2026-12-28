@@ -42,5 +42,5 @@ Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8
-X-schema.org-keywords: cran, jpeg, jpg, maps, png, r, r-package, r-stats,
-    raster, rstats, sf, stars, terra, tif, tiff, cran-r
+X-schema.org-keywords: cran, maps, r, r-package, raster, rstats, sf, spatial,
+    terra

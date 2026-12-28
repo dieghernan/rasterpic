@@ -50,21 +50,14 @@ contact:
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
 - cran
-- jpeg
-- jpg
 - maps
-- png
 - r
 - r-package
-- r-stats
 - raster
 - rstats
 - sf
-- stars
+- spatial
 - terra
-- tif
-- tiff
-- cran-r
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'

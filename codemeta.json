@@ -204,7 +204,7 @@
     },
     "SystemRequirements": null
   },
-  "keywords": ["cran", "jpeg", "jpg", "maps", "png", "r", "r-package", "r-stats", "raster", "rstats", "sf", "stars", "terra", "tif", "tiff", "cran-r"],
+  "keywords": ["cran", "maps", "r", "r-package", "raster", "rstats", "sf", "spatial", "terra"],
   "fileSize": "1234.831KB",
   "citation": [
     {
