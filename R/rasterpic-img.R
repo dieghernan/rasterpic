@@ -28,8 +28,9 @@
 #'
 #' ## CRS
 #'
-#' This function preserves the CRS of `x` when applicable. For optimal results,
-#' **do not use** geographic coordinates (longitude/latitude).
+#' This function preserves the CRS of `x` when applicable. Use a projected CRS
+#' for best results. If the CRS is geographic, the function issues a warning
+#' and treats longitude and latitude as planar coordinates.
 #'
 #' `crs` can be in WKT format, as an `"authority:number"` code such as
 #' `"EPSG:4326"` or as a PROJ-string such as `"+proj=utm +zone=12"`. It can also
@@ -41,11 +42,13 @@
 #'
 #' See the **Value** and **Notes** sections in [terra::crs()].
 #'
-#' @param x An \R object. See **S3 methods** for supported classes.
+#' @param x A spatial object or a numeric vector of four finite coordinates in
+#'   `c(xmin, ymin, xmax, ymax)` order, with `xmax > xmin` and `ymax > ymin`.
+#'   See **S3 methods** for supported classes.
 #'
-#' @param img An image to geotag. It can be a local file or a URL, for example
-#'   `"https://i.imgur.com/6yHmlwT.jpeg"`. Accepted file extensions are `png`,
-#'   `jpg`, `jpeg`, `tif` and `tiff`.
+#' @param img A local image path or an HTTP or HTTPS URL, for example
+#'   `"https://i.imgur.com/6yHmlwT.jpeg"`. Use a lowercase file extension
+#'   (`png`, `jpg`, `jpeg`, `tif` or `tiff`).
 #'
 #' @param halign A number between `0` and `1` giving the horizontal alignment of
 #'   `img` relative to `x`. `0` aligns `img` with the left edge of `x`, `1`
@@ -70,22 +73,23 @@
 #'
 #' @param crs Character string describing a CRS. This parameter only applies
 #'   when `x` is a [`SpatExtent`][terra::ext], [`sfg`][sf::st],
-#'   [`bbox`][sf::st_bbox] or a numeric coordinate vector. See the **CRS**
-#'   section.
+#'   [`bbox`][sf::st_bbox] or a numeric coordinate vector. For `bbox` objects,
+#'   `crs` supplies a missing CRS. An existing CRS takes precedence. See the
+#'   **CRS** section.
 #'
 #' @param ... Further arguments passed to methods.
 #'
 #' @returns
 #' A [`SpatRaster`][terra::rast] object containing the image layers of `img`:
 #'
-#' - If `img` has at least 3 layers, the result names layers 1 to 3 `"r"`, `"g"`
-#'   and `"b"` for the red, green and blue channels and names layer 4 `"alpha"`
-#'   when applicable.
-#' - If `img` already has an RGB specification (this may be the case for
-#'   `tif`/`tiff` files), the result keeps that specification.
-#'
-#' If `img` has at least 3 layers, the resulting `SpatRaster` has an RGB
-#' specification as explained in [terra::RGB()].
+#' - For images with at least three layers, the first three layers are named
+#'   `"r"`, `"g"` and `"b"`. The fourth layer, if present, is named `"alpha"`.
+#'   These names reflect layer positions.
+#' - The result preserves any existing [RGB specification][terra::RGB]. If
+#'   the image lacks one, the result uses layers 1, 2 and 3 for red, green
+#'   and blue, respectively.
+#' - Images with fewer than three layers trigger a warning and return a raster
+#'   without an RGB specification.
 #'
 #' @seealso
 #' `vignette("rasterpic", package = "rasterpic")` for examples.
@@ -480,6 +484,14 @@ rasterpic_img.SpatExtent <- function(
   )
 }
 
+#' Read and position an image for the [rasterpic_img()] methods
+#'
+#' @inheritParams rpic_expand_box
+#' @inheritParams rasterpic_img
+#' @param ... Unused.
+#' @returns A georeferenced `SpatRaster`, optionally cropped to the expanded
+#'   bounding box before any vector mask is applied.
+#' @noRd
 rasterpic_img_impl <- function(
   box,
   img,
@@ -542,6 +554,13 @@ rasterpic_img_impl <- function(
   add_rgb_channels(new_rast)
 }
 
+#' Set image layer names and supply a missing RGB specification
+#'
+#' @param new_rast A `SpatRaster` containing the image layers.
+#' @returns A `SpatRaster` with the first three layers named `r`, `g` and `b`
+#'   and the fourth named `alpha` if present. Rasters with fewer than three
+#'   layers pass through unchanged.
+#' @noRd
 add_rgb_channels <- function(new_rast) {
   # Assign RGB if there are at least 3 layers and no RGB specification.
   if (terra::nlyr(new_rast) >= 3) {

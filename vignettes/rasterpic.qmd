@@ -56,7 +56,9 @@ masking.
 
 ### Expansion
 
-The `expand` argument expands the raster extent beyond the spatial object:
+Set `expand` to a fraction of the shorter dimension of the bounding box.
+For example, if the box is 10 units wide and 20 units tall, `expand = 1` adds
+10 units on each side:
 
 ```{r}
 #| label: fig-expand
@@ -93,8 +95,10 @@ autoplot(bottom) +
 
 ### Crop and mask
 
-The `crop`, `mask` and `inverse` arguments control whether the raster is cropped
-to the object's extent, masked to its shape or inversely masked:
+Set `crop = TRUE` to crop the raster to the bounding box of `x`, including any
+expansion. Set `mask = TRUE` to keep the image inside the geometry. To keep the
+image outside the geometry, use `inverse = TRUE` together with `mask = TRUE`.
+The following examples combine cropping with each type of mask:
 
 ```{r}
 #| label: fig-mask
@@ -129,8 +133,9 @@ autoplot(maskinverse)
 - **stars** class: `stars`.
 - A numeric coordinate vector of the form `c(xmin, ymin, xmax, ymax)`.
 
-`rasterpic_img()` is an S3 generic. Methods for extent-like inputs use the
-object's extent, and vector methods can also mask the image to its shape.
+`rasterpic_img()` is an S3 generic. All supported inputs provide a bounding box.
+For `sf`, `sfc`, `sfg` and `SpatVector` inputs, you can also set `mask = TRUE`
+to keep the part of the image inside the geometry.
 
 ## Supported image formats
 

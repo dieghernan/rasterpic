@@ -16,8 +16,8 @@ asp_ratio(x)
 A \code{\link[base:numeric]{numeric}} scalar giving the aspect ratio.
 }
 \description{
-Compute the aspect ratio as width divided by height or columns divided by
-rows.
+For a \code{SpatRaster}, divide the number of columns by the number of rows.
+For other inputs, divide the bounding box width by its height.
 }
 \examples{
 \donttest{

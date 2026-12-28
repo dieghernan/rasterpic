@@ -3,7 +3,7 @@
 # rasterpic 1.0.0
 
 - `asp_ratio()` now reports the supported input types when `x` is invalid.
-- `rasterpic_img()` now reports clearer inclusive-range errors when `halign` or `valign` are not single numeric values.
+- `rasterpic_img()` now gives clearer error messages when `halign` or `valign` falls outside the range from 0 to 1 inclusive or is not a single number.
 - `rasterpic_img()` now reports clearer input errors for missing image files and unsupported file extensions, preserves download failure details, warns when geographic coordinates are treated as planar and emits a warning condition for images with fewer than three layers.
 - `rasterpic_img()` now reports clearer errors when numeric bounding boxes contain missing, infinite or incorrectly ordered coordinates.
 - `rasterpic_img()` now validates `img`, `expand`, `crop`, `mask`, `inverse` and `crs` before processing.

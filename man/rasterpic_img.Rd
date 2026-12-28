@@ -138,11 +138,13 @@ rasterpic_img(
 )
 }
 \arguments{
-\item{x}{An \R object. See \strong{S3 methods} for supported classes.}
+\item{x}{A spatial object or a numeric vector of four finite coordinates in
+\code{c(xmin, ymin, xmax, ymax)} order, with \code{xmax > xmin} and \code{ymax > ymin}.
+See \strong{S3 methods} for supported classes.}
 
-\item{img}{An image to geotag. It can be a local file or a URL, for example
-\code{"https://i.imgur.com/6yHmlwT.jpeg"}. Accepted file extensions are \code{png},
-\code{jpg}, \code{jpeg}, \code{tif} and \code{tiff}.}
+\item{img}{A local image path or an HTTP or HTTPS URL, for example
+\code{"https://i.imgur.com/6yHmlwT.jpeg"}. Use a lowercase file extension
+(\code{png}, \code{jpg}, \code{jpeg}, \code{tif} or \code{tiff}).}
 
 \item{halign}{A number between \code{0} and \code{1} giving the horizontal alignment of
 \code{img} relative to \code{x}. \code{0} aligns \code{img} with the left edge of \code{x}, \code{1}
@@ -169,21 +171,22 @@ covered by \code{x} are masked instead of areas outside \code{x}.}
 
 \item{crs}{Character string describing a CRS. This parameter only applies
 when \code{x} is a \code{\link[terra:ext]{SpatExtent}}, \code{\link[sf:st]{sfg}},
-\code{\link[sf:st_bbox]{bbox}} or a numeric coordinate vector. See the \strong{CRS}
-section.}
+\code{\link[sf:st_bbox]{bbox}} or a numeric coordinate vector. For \code{bbox} objects,
+\code{crs} supplies a missing CRS. An existing CRS takes precedence. See the
+\strong{CRS} section.}
 }
 \value{
 A \code{\link[terra:rast]{SpatRaster}} object containing the image layers of \code{img}:
 \itemize{
-\item If \code{img} has at least 3 layers, the result names layers 1 to 3 \code{"r"}, \code{"g"}
-and \code{"b"} for the red, green and blue channels and names layer 4 \code{"alpha"}
-when applicable.
-\item If \code{img} already has an RGB specification (this may be the case for
-\code{tif}/\code{tiff} files), the result keeps that specification.
+\item For images with at least three layers, the first three layers are named
+\code{"r"}, \code{"g"} and \code{"b"}. The fourth layer, if present, is named \code{"alpha"}.
+These names reflect layer positions.
+\item The result preserves any existing \link[terra:RGB]{RGB specification}. If
+the image lacks one, the result uses layers 1, 2 and 3 for red, green
+and blue, respectively.
+\item Images with fewer than three layers trigger a warning and return a raster
+without an RGB specification.
 }
-
-If \code{img} has at least 3 layers, the resulting \code{SpatRaster} has an RGB
-specification as explained in \code{\link[terra:RGB]{terra::RGB()}}.
 }
 \description{
 Geotag an image and return a \code{\link[terra:rast]{SpatRaster}} using coordinates
@@ -214,8 +217,9 @@ methods for additional spatial classes.
 
 \subsection{CRS}{
 
-This function preserves the CRS of \code{x} when applicable. For optimal results,
-\strong{do not use} geographic coordinates (longitude/latitude).
+This function preserves the CRS of \code{x} when applicable. Use a projected CRS
+for best results. If the CRS is geographic, the function issues a warning
+and treats longitude and latitude as planar coordinates.
 
 \code{crs} can be in WKT format, as an \code{"authority:number"} code such as
 \code{"EPSG:4326"} or as a PROJ-string such as \code{"+proj=utm +zone=12"}. It can also

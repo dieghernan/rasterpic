@@ -1,8 +1,8 @@
 #' Compute the aspect ratio of spatial input
 #'
 #' @description
-#' Compute the aspect ratio as width divided by height or columns divided by
-#' rows.
+#' For a `SpatRaster`, divide the number of columns by the number of rows.
+#' For other inputs, divide the bounding box width by its height.
 #'
 #' @param x A [`SpatRaster`][terra::rast], an [`sf`][sf::st_sf] or
 #'   [`sfc`][sf::st_sfc] object or a numeric vector of length 4 with coordinates
