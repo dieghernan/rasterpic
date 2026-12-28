@@ -1,5 +1,11 @@
 url: https://dieghernan.github.io/rasterpic
 
+development:
+  mode: auto
+
+repo:
+  branch: main
+
 template:
   bootstrap: 5
   package: gitdevr
@@ -12,16 +18,6 @@ template:
       creator: "@dhernangomez"
       card: summary_large_image
 
-development:
-  mode: auto
-
-repo:
-  branch: main
-
-authors:
-  Diego Hernangómez:
-    href: https://dieghernan.github.io/
-
 home:
   title: rasterpic | Convert digital images into geotagged SpatRaster objects
   description: >
@@ -29,6 +25,10 @@ home:
     coordinates from supported spatial input classes, including numeric
     coordinate vectors and objects from **sf**, **terra** and **stars**. Local
     image files and image URLs are supported.
+
+authors:
+  Diego Hernangómez:
+    href: https://dieghernan.github.io/
 
 reference:
 - title: Geotagging images
@@ -55,18 +55,6 @@ reference:
   - mapsf::mf_raster()
   - maptiles::plot_tiles()
 
-external-articles:
-- name: beautiful-maps-flags
-  title: >
-    Beautiful maps with R (IV): Fun with flags revisited
-  description: "Any picture as a basemap"
-  href: https://dieghernan.github.io/202201_maps-flags/
-- name: quick-brazil
-  title: Quick Brazil
-  description: >
-    Short example that uses rasterpic to place the Brazilian flag on a map.
-  href: https://x.com/dhernangomez/status/1486666356544225281
-
 articles:
 - title: Get started
   desc: >
@@ -88,3 +76,15 @@ articles:
   contents:
   - beautiful-maps-flags
   - quick-brazil
+
+external-articles:
+- name: beautiful-maps-flags
+  title: >
+    Beautiful maps with R (IV): Fun with flags revisited
+  description: "Any picture as a basemap"
+  href: https://dieghernan.github.io/202201_maps-flags/
+- name: quick-brazil
+  title: Quick Brazil
+  description: >
+    Short example that uses rasterpic to place the Brazilian flag on a map.
+  href: https://x.com/dhernangomez/status/1486666356544225281
