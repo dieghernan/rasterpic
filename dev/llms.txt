@@ -39,7 +39,7 @@ install.packages(
 )
 ```
 
-## Example
+## Usage
 
 [`rasterpic_img()`](https://dieghernan.github.io/rasterpic/dev/reference/rasterpic_img.md)
 can geotag an image using several spatial input classes:
@@ -117,6 +117,14 @@ rasterpic.](reference/figures/README-align-crop-mask-1.png)
 - PNG files (`png`).
 - JPEG files (`jpeg`/`jpg`).
 - TIFF files (`tiff`/`tif`).
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/rasterpic/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/rasterpic/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
