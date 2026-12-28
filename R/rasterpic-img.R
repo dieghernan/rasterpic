@@ -120,8 +120,9 @@
 #' - \CRANpkg{tmap}, \CRANpkg{mapsf} and \CRANpkg{maptiles}.
 #'
 #' @family geotagging
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' library(sf)

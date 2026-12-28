@@ -11,8 +11,9 @@
 #' @returns A [`numeric`][base::numeric] scalar giving the aspect ratio.
 #' @family geotagging
 #' @keywords internal
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' library(terra)
