@@ -147,13 +147,15 @@ rasterpic_img(
 
 - x:
 
-  An R object. See **S3 methods** for supported classes.
+  A spatial object or a numeric vector of four finite coordinates in
+  `c(xmin, ymin, xmax, ymax)` order, with `xmax > xmin` and
+  `ymax > ymin`. See **S3 methods** for supported classes.
 
 - img:
 
-  An image to geotag. It can be a local file or a URL, for example
-  `"https://i.imgur.com/6yHmlwT.jpeg"`. Accepted file extensions are
-  `png`, `jpg`, `jpeg`, `tif` and `tiff`.
+  A local image path or an HTTP or HTTPS URL, for example
+  `"https://i.imgur.com/6yHmlwT.jpeg"`. Use a lowercase file extension
+  (`png`, `jpg`, `jpeg`, `tif` or `tiff`).
 
 - halign:
 
@@ -200,23 +202,26 @@ rasterpic_img(
   [`SpatExtent`](https://rspatial.github.io/terra/reference/ext.html),
   [`sfg`](https://r-spatial.github.io/sf/reference/st.html),
   [`bbox`](https://r-spatial.github.io/sf/reference/st_bbox.html) or a
-  numeric coordinate vector. See the **CRS** section.
+  numeric coordinate vector. For `bbox` objects, `crs` supplies a
+  missing CRS. An existing CRS takes precedence. See the **CRS**
+  section.
 
 ## Value
 
 A [`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html)
 object containing the image layers of `img`:
 
-- If `img` has at least 3 layers, the result names layers 1 to 3 `"r"`,
-  `"g"` and `"b"` for the red, green and blue channels and names layer 4
-  `"alpha"` when applicable.
+- For images with at least three layers, the first three layers are
+  named `"r"`, `"g"` and `"b"`. The fourth layer, if present, is named
+  `"alpha"`. These names reflect layer positions.
 
-- If `img` already has an RGB specification (this may be the case for
-  `tif`/`tiff` files), the result keeps that specification.
+- The result preserves any existing [RGB
+  specification](https://rspatial.github.io/terra/reference/RGB.html).
+  If the image lacks one, the result uses layers 1, 2 and 3 for red,
+  green and blue, respectively.
 
-If `img` has at least 3 layers, the resulting `SpatRaster` has an RGB
-specification as explained in
-[`terra::RGB()`](https://rspatial.github.io/terra/reference/RGB.html).
+- Images with fewer than three layers trigger a warning and return a
+  raster without an RGB specification.
 
 ## Details
 
@@ -254,8 +259,9 @@ groups them by input behavior:
 
 ### CRS
 
-This function preserves the CRS of `x` when applicable. For optimal
-results, **do not use** geographic coordinates (longitude/latitude).
+This function preserves the CRS of `x` when applicable. Use a projected
+CRS for best results. If the CRS is geographic, the function issues a
+warning and treats longitude and latitude as planar coordinates.
 
 `crs` can be in WKT format, as an `"authority:number"` code such as
 `"EPSG:4326"` or as a PROJ-string such as `"+proj=utm +zone=12"`. It can

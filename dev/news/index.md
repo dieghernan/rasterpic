@@ -9,8 +9,8 @@ CRAN release: 2026-08-24
 - [`asp_ratio()`](https://dieghernan.github.io/rasterpic/dev/reference/asp_ratio.md)
   now reports the supported input types when `x` is invalid.
 - [`rasterpic_img()`](https://dieghernan.github.io/rasterpic/dev/reference/rasterpic_img.md)
-  now reports clearer inclusive-range errors when `halign` or `valign`
-  are not single numeric values.
+  now gives clearer error messages when `halign` or `valign` falls
+  outside the range from 0 to 1 inclusive or is not a single number.
 - [`rasterpic_img()`](https://dieghernan.github.io/rasterpic/dev/reference/rasterpic_img.md)
   now reports clearer input errors for missing image files and
   unsupported file extensions, preserves download failure details, warns

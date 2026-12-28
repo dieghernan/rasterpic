@@ -143,7 +143,7 @@ Figure 1: Image geotagged with the coordinates of Austria.
 <p><code><a href="../reference/rasterpic_img.html">rasterpic_img()</a></code> provides options for expansion, alignment, cropping and masking.</p>
 <section class="level3"><h3 id="expansion">Expansion<a class="anchor" aria-label="anchor" href="#expansion"></a>
 </h3>
-<p>The <code>expand</code> argument expands the raster extent beyond the spatial object:</p>
+<p>Set <code>expand</code> to a fraction of the shorter dimension of the bounding box. For example, if the box is 10 units wide and 20 units tall, <code>expand = 1</code> adds 10 units on each side:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">expand</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rasterpic_img.html">rasterpic_img</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">img</span>, expand <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -183,7 +183,7 @@ Figure 3: Example image alignment.
 </div>
 </section><section class="level3"><h3 id="crop-and-mask">Crop and mask<a class="anchor" aria-label="anchor" href="#crop-and-mask"></a>
 </h3>
-<p>The <code>crop</code>, <code>mask</code> and <code>inverse</code> arguments control whether the raster is cropped to the object’s extent, masked to its shape or inversely masked:</p>
+<p>Set <code>crop = TRUE</code> to crop the raster to the bounding box of <code>x</code>, including any expansion. Set <code>mask = TRUE</code> to keep the image inside the geometry. To keep the image outside the geometry, use <code>inverse = TRUE</code> together with <code>mask = TRUE</code>. The following examples combine cropping with each type of mask:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mask</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rasterpic_img.html">rasterpic_img</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">img</span>, crop <span class="op">=</span> <span class="cn">TRUE</span>, mask <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -226,7 +226,7 @@ Figure 5: Example inversely masked image.
 <strong>stars</strong> class: <code>stars</code>.</li>
 <li>A numeric coordinate vector of the form <code>c(xmin, ymin, xmax, ymax)</code>.</li>
 </ul>
-<p><code><a href="../reference/rasterpic_img.html">rasterpic_img()</a></code> is an S3 generic. Methods for extent-like inputs use the object’s extent, and vector methods can also mask the image to its shape.</p>
+<p><code><a href="../reference/rasterpic_img.html">rasterpic_img()</a></code> is an S3 generic. All supported inputs provide a bounding box. For <code>sf</code>, <code>sfc</code>, <code>sfg</code> and <code>SpatVector</code> inputs, you can also set <code>mask = TRUE</code> to keep the part of the image inside the geometry.</p>
 </section><section class="level2"><h2 id="supported-image-formats">Supported image formats<a class="anchor" aria-label="anchor" href="#supported-image-formats"></a>
 </h2>
 <p><strong>rasterpic</strong> can read the following image formats:</p>

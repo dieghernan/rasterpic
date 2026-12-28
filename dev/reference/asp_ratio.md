@@ -1,7 +1,7 @@
 # Compute the aspect ratio of spatial input
 
-Compute the aspect ratio as width divided by height or columns divided
-by rows.
+For a `SpatRaster`, divide the number of columns by the number of rows.
+For other inputs, divide the bounding box width by its height.
 
 ## Usage
 

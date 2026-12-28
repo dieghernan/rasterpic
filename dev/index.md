@@ -1,15 +1,15 @@
 # rasterpic
 
-**rasterpic** is a tiny package with a single goal: geotag an image and
-return a **terra** `SpatRaster` object using coordinates from supported
-spatial input classes (see
+**rasterpic** places an image on a map using the bounding box of a
+spatial object or a numeric coordinate vector. It returns a **terra**
+`SpatRaster` object (see
 [`?terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)).
 
 Note
 
 This package is stable and maintained on a best-effort basis. I
-currently prioritize **CRAN** compatibility, bug fixes and regressions
-over new features.
+prioritize maintaining **CRAN** compatibility, fixing bugs and
+preventing regressions over adding new features.
 
 ## Installation
 
@@ -50,8 +50,9 @@ can geotag an image using several spatial input classes:
 - A numeric coordinate vector of the form `c(xmin, ymin, xmax, ymax)`.
 
 [`rasterpic_img()`](https://dieghernan.github.io/rasterpic/dev/reference/rasterpic_img.md)
-is an S3 generic. Methods for extent-like inputs use the object’s
-extent, and vector methods can also mask the image to its shape.
+is an S3 generic. All supported inputs provide a bounding box. For `sf`,
+`sfc`, `sfg` and `SpatVector` inputs, you can also set `mask = TRUE` to
+keep the part of the image inside the geometry.
 
 This example uses an **sf** object:
 

@@ -100,7 +100,7 @@
 <!-- badges: start -->
 
 <!-- badges: end -->
-<p><strong>rasterpic</strong> is a tiny package with a single goal: geotag an image and return a <strong>terra</strong> <code>SpatRaster</code> object using coordinates from supported spatial input classes (see <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">?terra::SpatRaster</a></code>).</p>
+<p><strong>rasterpic</strong> places an image on a map using the bounding box of a spatial object or a numeric coordinate vector. It returns a <strong>terra</strong> <code>SpatRaster</code> object (see <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">?terra::SpatRaster</a></code>).</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -111,7 +111,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This package is stable and maintained on a best-effort basis. I currently prioritize <strong>CRAN</strong> compatibility, bug fixes and regressions over new features.</p>
+<p>This package is stable and maintained on a best-effort basis. I prioritize maintaining <strong>CRAN</strong> compatibility, fixing bugs and preventing regressions over adding new features.</p>
 </div>
 </div>
 <div class="section level2">
@@ -149,7 +149,7 @@ Note
 <strong>stars</strong> class: <code>stars</code>.</li>
 <li>A numeric coordinate vector of the form <code>c(xmin, ymin, xmax, ymax)</code>.</li>
 </ul>
-<p><code><a href="reference/rasterpic_img.html">rasterpic_img()</a></code> is an S3 generic. Methods for extent-like inputs use the object’s extent, and vector methods can also mask the image to its shape.</p>
+<p><code><a href="reference/rasterpic_img.html">rasterpic_img()</a></code> is an S3 generic. All supported inputs provide a bounding box. For <code>sf</code>, <code>sfc</code>, <code>sfg</code> and <code>SpatVector</code> inputs, you can also set <code>mask = TRUE</code> to keep the part of the image inside the geometry.</p>
 <p>This example uses an <strong>sf</strong> object:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dieghernan.github.io/rasterpic/">rasterpic</a></span><span class="op">)</span></span>

@@ -205,13 +205,15 @@ classes.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>An <span style="R">R</span> object. See <strong>S3 methods</strong> for supported classes.</p></dd>
+<dd><p>A spatial object or a numeric vector of four finite coordinates in
+<code>c(xmin, ymin, xmax, ymax)</code> order, with <code>xmax &gt; xmin</code> and <code>ymax &gt; ymin</code>.
+See <strong>S3 methods</strong> for supported classes.</p></dd>
 
 
 <dt id="arg-img">img<a class="anchor" aria-label="anchor" href="#arg-img"></a></dt>
-<dd><p>An image to geotag. It can be a local file or a URL, for example
-<code>"https://i.imgur.com/6yHmlwT.jpeg"</code>. Accepted file extensions are <code>png</code>,
-<code>jpg</code>, <code>jpeg</code>, <code>tif</code> and <code>tiff</code>.</p></dd>
+<dd><p>A local image path or an HTTP or HTTPS URL, for example
+<code>"https://i.imgur.com/6yHmlwT.jpeg"</code>. Use a lowercase file extension
+(<code>png</code>, <code>jpg</code>, <code>jpeg</code>, <code>tif</code> or <code>tiff</code>).</p></dd>
 
 
 <dt id="arg-halign">halign<a class="anchor" aria-label="anchor" href="#arg-halign"></a></dt>
@@ -254,20 +256,22 @@ covered by <code>x</code> are masked instead of areas outside <code>x</code>.</p
 <dt id="arg-crs">crs<a class="anchor" aria-label="anchor" href="#arg-crs"></a></dt>
 <dd><p>Character string describing a CRS. This parameter only applies
 when <code>x</code> is a <code><a href="https://rspatial.github.io/terra/reference/ext.html" class="external-link">SpatExtent</a></code>, <code><a href="https://r-spatial.github.io/sf/reference/st.html" class="external-link">sfg</a></code>,
-<code><a href="https://r-spatial.github.io/sf/reference/st_bbox.html" class="external-link">bbox</a></code> or a numeric coordinate vector. See the <strong>CRS</strong>
-section.</p></dd>
+<code><a href="https://r-spatial.github.io/sf/reference/st_bbox.html" class="external-link">bbox</a></code> or a numeric coordinate vector. For <code>bbox</code> objects,
+<code>crs</code> supplies a missing CRS. An existing CRS takes precedence. See the
+<strong>CRS</strong> section.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code> object containing the image layers of <code>img</code>:</p><ul><li><p>If <code>img</code> has at least 3 layers, the result names layers 1 to 3 <code>"r"</code>, <code>"g"</code>
-and <code>"b"</code> for the red, green and blue channels and names layer 4 <code>"alpha"</code>
-when applicable.</p></li>
-<li><p>If <code>img</code> already has an RGB specification (this may be the case for
-<code>tif</code>/<code>tiff</code> files), the result keeps that specification.</p></li>
-</ul><p>If <code>img</code> has at least 3 layers, the resulting <code>SpatRaster</code> has an RGB
-specification as explained in <code><a href="https://rspatial.github.io/terra/reference/RGB.html" class="external-link">terra::RGB()</a></code>.</p>
-    </div>
+    <p>A <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code> object containing the image layers of <code>img</code>:</p><ul><li><p>For images with at least three layers, the first three layers are named
+<code>"r"</code>, <code>"g"</code> and <code>"b"</code>. The fourth layer, if present, is named <code>"alpha"</code>.
+These names reflect layer positions.</p></li>
+<li><p>The result preserves any existing <a href="https://rspatial.github.io/terra/reference/RGB.html" class="external-link">RGB specification</a>. If
+the image lacks one, the result uses layers 1, 2 and 3 for red, green
+and blue, respectively.</p></li>
+<li><p>Images with fewer than three layers trigger a warning and return a raster
+without an RGB specification.</p></li>
+</ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code><a href="../articles/rasterpic.html">vignette("rasterpic", package = "rasterpic")</a></code> explains the effect of
@@ -291,8 +295,9 @@ methods for additional spatial classes.</p></li>
 <h3 id="crs">CRS<a class="anchor" aria-label="anchor" href="#crs"></a></h3>
 
 
-<p>This function preserves the CRS of <code>x</code> when applicable. For optimal results,
-<strong>do not use</strong> geographic coordinates (longitude/latitude).</p>
+<p>This function preserves the CRS of <code>x</code> when applicable. Use a projected CRS
+for best results. If the CRS is geographic, the function issues a warning
+and treats longitude and latitude as planar coordinates.</p>
 <p><code>crs</code> can be in WKT format, as an <code>"authority:number"</code> code such as
 <code>"EPSG:4326"</code> or as a PROJ-string such as <code>"+proj=utm +zone=12"</code>. It can also
 be retrieved with:</p><ul><li><p><code><a href="https://r-spatial.github.io/sf/reference/st_crs.html" class="external-link">sf::st_crs(25830)$wkt</a></code>.</p></li>
