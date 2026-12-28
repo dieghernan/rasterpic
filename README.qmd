@@ -20,19 +20,17 @@ knitr:
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/rasterpic)](https://CRAN.R-project.org/package=rasterpic)
-[![CRAN
-results](https://badges.cranchecks.info/worst/rasterpic.svg)](https://cran.r-project.org/web/checks/check_results_rasterpic.html)
+[![CRAN-status](https://www.r-pkg.org/badges/version/rasterpic)](https://CRAN.R-project.org/package=rasterpic)
+[![CRAN-results](https://badges.cranchecks.info/worst/rasterpic.svg)](https://cran.r-project.org/web/checks/check_results_rasterpic.html)
+[![r-universe](https://dieghernan.r-universe.dev/badges/rasterpic)](https://dieghernan.r-universe.dev/rasterpic)
 [![R-CMD-check](https://github.com/dieghernan/rasterpic/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/rasterpic/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/rasterpic/branch/main/graph/badge.svg?token=jSZ4RIsj91)](https://app.codecov.io/gh/dieghernan/rasterpic)
-[![r-universe](https://dieghernan.r-universe.dev/badges/rasterpic)](https://dieghernan.r-universe.dev/rasterpic)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/rasterpic/badge)](https://www.codefactor.io/repository/github/dieghernan/rasterpic)
 [![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.rasterpic-blue)](https://doi.org/10.32614/CRAN.package.rasterpic)
 [![Project Status: Inactive – The project has reached a stable, usable state but
 is no longer being actively developed, support/maintenance will be provided as
 time
 allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/rasterpic/badge)](https://www.codefactor.io/repository/github/dieghernan/rasterpic)
 [![status](https://tinyverse.netlify.app/status/rasterpic)](https://CRAN.R-project.org/package=rasterpic)
 
 <!-- badges: end -->
@@ -87,7 +85,7 @@ install.packages(
 ```
 :::
 
-## Example
+## Usage
 
 `rasterpic_img()` can geotag an image using several spatial input classes:
 
@@ -156,6 +154,13 @@ autoplot(uk_flag2) +
 - PNG files (`png`).
 - JPEG files (`jpeg`/`jpg`).
 - TIFF files (`tiff`/`tif`).
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/rasterpic/issues) and see the
+[contributing guide](https://dieghernan.github.io/rasterpic/CONTRIBUTING.html)
+before proposing changes.
 
 ## Citation
 
